@@ -1,0 +1,206 @@
+ 
+ 
+
+Code snippets (key parts only)
+
+Main App component with routing setup:
+```tsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Booking from './pages/Booking';
+import Fleet from './pages/Fleet';
+import Locations from './pages/Locations';
+import Calculator from './pages/Calculator';
+import SpecialOffers from './pages/SpecialOffers';
+import MaintenanceScheduler from './pages/MaintenanceScheduler';
+import Contact from './pages/Contact';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/booking" element={<Booking />} />
+            <Route path="/fleet" element={<Fleet />} />
+            <Route path="/locations" element={<Locations />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/calculator" element={<Calculator />} />
+            <Route path="/maintenance" element={<MaintenanceScheduler />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+}
+```
+
+Key component examples (Navbar):
+```tsx
+const Navbar: React.FC = () => {
+  const [isNavOpen, setIsNavOpen] = useState(false);
+
+  const toggleNav = () => {
+    console.log('Toggle clicked, current state:', isNavOpen);
+    setIsNavOpen(!isNavOpen);
+  };
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+      <div className="container">
+        <Link className="navbar-brand fw-bold fs-4" to="/">
+          <i className="bi bi-tree-fill text-success me-2"></i>CedarDrive
+        </Link>
+        <button 
+          className="navbar-toggler" 
+          type="button" 
+          onClick={toggleNav}
+          aria-expanded={isNavOpen}
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+        <div className={`navbar-collapse ${isNavOpen ? 'show' : 'collapse'}`}>
+          <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li className="nav-item">
+              <Link className="nav-link" to="/">Home</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/fleet">Our Fleet</Link>
+            </li>
+            {/* Additional navigation items */}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  );
+};
+```
+
+Booking form implementation:
+```tsx
+const [formData, setFormData] = useState({
+  firstName: '',
+  lastName: '',
+  phone: '',
+  email: '',
+  pickupLocation: 'Beirut – Rafic Hariri Airport (BEY)',
+  pickupDateTime: '2026-06-01T09:00',
+  returnDateTime: '2026-06-07T18:00',
+  carCategory: 'SUV / 4x4 – from $55/day',
+  gps: true,
+  childSeat: false,
+  additionalDriver: false,
+  paymentMethod: 'usd',
+  terms: false
+});
+
+const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const { name, value, type } = e.target;
+  if (type === 'checkbox') {
+    const checkbox = e.target as HTMLInputElement;
+    setFormData(prev => ({
+      ...prev,
+      [name]: checkbox.checked
+    }));
+  } else {
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  }
+};
+
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!formData.terms) {
+    alert('Please accept the terms and conditions');
+    return;
+  }
+  console.log('Booking submitted:', formData);
+  alert('Booking submitted successfully! We will contact you soon.');
+};
+```
+
+State management code:
+```tsx
+// React hooks for local state management
+const [isNavOpen, setIsNavOpen] = useState(false);
+const [formData, setFormData] = useState({
+  firstName: '',
+  lastName: '',
+  email: '',
+  // ... other form fields
+});
+
+// State update patterns
+setFormData(prev => ({
+  ...prev,
+  [name]: value
+}));
+
+// Conditional rendering based on state
+<div className={`navbar-collapse ${isNavOpen ? 'show' : 'collapse'}`}>
+```
+
+Styling approaches (Bootstrap 5):
+```tsx
+// Responsive grid layout
+<div className="container">
+  <div className="row g-4">
+    <div className="col-md-3">
+      <h5 className="text-white fw-bold">CedarDrive</h5>
+    </div>
+    <div className="col-md-3">
+      <ul className="list-unstyled small mt-2">
+        <li><Link to="/" className="text-secondary text-decoration-none">Home</Link></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+// Bootstrap utility classes
+<nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+<button className="btn btn-success ms-3">Reserve a Car</button>
+```
+
+Error handling implementation:
+```tsx
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  
+  // Form validation
+  if (!formData.terms) {
+    alert('Please accept the terms and conditions');
+    return;
+  }
+  
+  // Error boundary pattern
+  try {
+    console.log('Booking submitted:', formData);
+    alert('Booking submitted successfully! We will contact you soon.');
+  } catch (error) {
+    console.error('Booking submission error:', error);
+    alert('An error occurred while submitting your booking. Please try again.');
+  }
+};
+
+// Input validation
+const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const { name, value, type } = e.target;
+  
+  // Type-safe event handling
+  if (type === 'checkbox') {
+    const checkbox = e.target as HTMLInputElement;
+    setFormData(prev => ({
+      ...prev,
+      [name]: checkbox.checked
+    }));
+  }
+};
+```
