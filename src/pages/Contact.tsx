@@ -127,18 +127,18 @@ const Contact: React.FC = () => {
               <div className="card border-0 shadow p-4 mb-4">
                 <h5 className="fw-bold mb-3"><i className="bi bi-share-fill text-success me-2"></i>Follow Us</h5>
                 <div className="d-grid gap-2">
-                  <a href="#" className="btn btn-outline-primary btn-sm text-start">
+                  <button type="button" className="btn btn-outline-primary btn-sm text-start">
                     <i className="bi bi-facebook me-2"></i>CedarDrive Lebanon on Facebook
-                  </a>
-                  <a href="#" className="btn btn-outline-danger btn-sm text-start">
+                  </button>
+                  <button type="button" className="btn btn-outline-danger btn-sm text-start">
                     <i className="bi bi-instagram me-2"></i>@cedardrive.lb on Instagram
-                  </a>
-                  <a href="#" className="btn btn-outline-info btn-sm text-start">
+                  </button>
+                  <button type="button" className="btn btn-outline-info btn-sm text-start">
                     <i className="bi bi-twitter-x me-2"></i>@CedarDriveLB on X
-                  </a>
-                  <a href="#" className="btn btn-outline-success btn-sm text-start">
+                  </button>
+                  <button type="button" className="btn btn-outline-success btn-sm text-start">
                     <i className="bi bi-whatsapp me-2"></i>WhatsApp Business: +961 70 123 456
-                  </a>
+                  </button>
                 </div>
               </div>
 
