@@ -382,7 +382,7 @@ const Booking: React.FC = () => {
                       onChange={handleInputChange}
                     />
                     <label className="form-check-label" htmlFor="terms">
-                      I agree to CedarDrive's <a href="#" className="text-success">Terms & Conditions</a> and <a href="#" className="text-success">Rental Policy 2026</a>
+                      I agree to CedarDrive's <button type="button" className="btn btn-link text-success p-0 text-decoration-none">Terms & Conditions</button> and <button type="button" className="btn btn-link text-success p-0 text-decoration-none">Rental Policy 2026</button>
                     </label>
                   </div>
 
